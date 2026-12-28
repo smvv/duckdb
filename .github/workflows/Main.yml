@@ -196,6 +196,7 @@ jobs:
         id: config
         shell: bash
         env:
+          OVERRIDE_JOBS: prepare linux-release
           CHANGED_KEYS: ${{ steps.changed.outputs.changed_keys }}
           INPUT_EXCLUDE_ARCHS: ${{ github.event_name == 'workflow_dispatch' && inputs.extension_exclude_archs || '' }}
         run: |
